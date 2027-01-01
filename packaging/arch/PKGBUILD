@@ -1,0 +1,16 @@
+# Maintainer: Naheel Azawy
+pkgname=bspdd
+pkgver=0.1
+pkgrel=1
+pkgdesc="Dynamic desktops for bspwm"
+arch=(any)
+url=https://github.com/Naheel-Azawy/bspdd
+license=(GPL-3.0-or-later)
+depends=(bspwm)
+source=()
+
+# Builds the source tree this file is in
+package() {
+	cd "$startdir/../.."
+	make PREFIX=/usr DESTDIR="$pkgdir" install
+}
